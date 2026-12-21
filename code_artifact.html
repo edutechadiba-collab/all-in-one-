@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>পেমেন্ট রশিদ — হুদা কম্পিউটার ও কারিগরি প্রশিক্ষণ কেন্দ্র</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2559;
+      --navy-dark: #07193D;
+      --navy-soft: #EEF3FA;
+      --gold: #F5C431;
+      --gold-dark: #C99700;
+      --gold-soft: #FFF8E1;
+      --ink: #1A2433;
+      --muted: #526073;
+      --border: #CBD5E1;
+      --green: #0F766E;
+      --green-bg: #CCFBF1;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', 'SolaimanLipi', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top App Header */
+    .app-bar {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 12px 20px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(7, 25, 61, 0.18);
+    }
+
+    .app-bar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .app-bar-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .app-bar-title span {
+      font-size: 0.85rem;
+      color: #E2E8F0;
+    }
+
+    .app-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-gold:hover {
+      background: #FFCF40;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-sm {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #C6D5EB;
+    }
+
+    .btn-secondary:hover {
+      background: #DFE8F7;
+    }
+
+    .btn-danger-soft {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+
+    .btn-danger-soft:hover {
+      background: #FECACA;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+
+    /* Editor Sidebar */
+    .editor-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .editor-section {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .editor-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-heading {
+      margin: 0 0 10px 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preset-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 440px) {
+      .preset-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 7px 9px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 37, 89, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    .item-row-editor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 62px 86px 32px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .item-row-editor input {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 6px 7px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    .item-row-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 62px 86px 32px;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .quick-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--gold-soft);
+      border: 1px solid #F3DE8A;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+
+    /* Preview Canvas */
+    .preview-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-toolbar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 794px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+      border: 1px solid #DCE3EC;
+    }
+
+    /* Individual Receipt Card */
+    .receipt {
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    .receipt-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px rgba(7, 25, 61, 0.18);
+    }
+
+    .brand-text h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .brand-text .sub-brand {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .brand-text .address {
+      font-size: 0.76rem;
+      color: #E2E8F0;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .contact-badge {
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .contact-badge .phone {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.86rem;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-badge .email {
+      font-size: 0.74rem;
+      color: #E2E8F0;
+    }
+
+    /* Title Strip */
+    .receipt-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 16px;
+      background: var(--navy-soft);
+      border-bottom: 1px solid #C6D5EB;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .copy-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px solid var(--navy);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .receipt-title-center {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-paid {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: #5EEAD4;
+    }
+
+    .status-partial {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #FCD34D;
+    }
+
+    .status-due {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #FCA5A5;
+    }
+
+    /* Body */
+    .receipt-body {
+      padding: 12px 16px 10px 16px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 6px 18px;
+      margin-bottom: 10px;
+      font-size: 0.87rem;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      border-bottom: 1px dotted #94A3B8;
+      padding-bottom: 2px;
+    }
+
+    .meta-label {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meta-val {
+      color: var(--ink);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Items Table */
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .receipt-table thead th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 5px 8px;
+      border: 1px solid var(--navy);
+      text-align: left;
+    }
+
+    .receipt-table thead th.num,
+    .receipt-table tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .receipt-table thead th.center,
+    .receipt-table tbody td.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .receipt-table tbody td {
+      padding: 5px 8px;
+      border: 1px solid #CBD5E1;
+      vertical-align: top;
+    }
+
+    .receipt-table tbody tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* Totals & Words */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-top: 6px;
+    }
+
+    .words-box {
+      background: var(--gold-soft);
+      border: 1px solid #F0D475;
+      border-left: 4px solid var(--gold-dark);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 0.83rem;
+    }
+
+    .words-box .label {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .payment-info {
+      margin-top: 6px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .payment-info strong {
+      color: var(--ink);
+    }
+
+    .totals-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .totals-table td {
+      padding: 3px 8px;
+      border: 1px solid #CBD5E1;
+    }
+
+    .totals-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .totals-table tr.grand td {
+      background: var(--navy-soft);
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .totals-table tr.due td {
+      background: #FFF1F2;
+      color: #9F1239;
+      font-weight: 700;
+    }
+
+    .totals-table tr.due.zero td {
+      background: #F0FDF4;
+      color: #166534;
+    }
+
+    /* Signatures */
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 26px;
+      gap: 20px;
+      font-size: 0.82rem;
+    }
+
+    .sig-box {
+      width: 195px;
+      text-align: center;
+    }
+
+    .sig-line {
+      border-top: 1.5px solid var(--navy);
+      padding-top: 4px;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .sig-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .receipt-footer {
+      background: var(--navy-soft);
+      border-top: 2px solid var(--gold);
+      padding: 5px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .receipt-footer .tagline {
+      color: var(--navy-dark);
+    }
+
+    .receipt-footer .thanks {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.74rem;
+    }
+
+    /* Cut line between 2 copies */
+    .cut-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+      color: #64748B;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .cut-divider::before,
+    .cut-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed #94A3B8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive tweaks for preview on narrow screens */
+    @media (max-width: 640px) {
+      .receipt-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact-badge {
+        text-align: left;
+      }
+      .meta-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet {
+        padding: 12px;
+      }
+      .sig-row {
+        margin-top: 20px;
+      }
+      .sig-box {
+        width: 46%;
+      }
+    }
+
+    /* Print Styles (A4 Optimized) */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .app-bar,
+      .editor-panel,
+      .preview-toolbar,
+      .toast {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .sheet {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+      .receipt {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .cut-divider {
+        margin: 10mm 0;
+      }
+      .receipt-header {
+        padding: 9px 14px;
+      }
+      .receipt-body {
+        padding: 9px 14px 8px 14px;
+      }
+      .sig-row {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-bar">
+    <div class="app-bar-title">
+      <h1>পেমেন্ট রশিদ তৈরি করুন (Payment Receipt)</h1>
+      <span>হুদা কম্পিউটার ও কারিগরি প্রশিক্ষণ কেন্দ্র • আদিবা এডুটেক অ্যান্ড লার্নিং হোম</span>
+    </div>
+    <div class="app-bar-actions">
+      <button type="button" class="btn btn-outline-light" id="btnNextNo">রশিদ নং +১</button>
+      <button type="button" class="btn btn-outline-light" id="btnReset">নতুন রশিদ</button>
+      <button type="button" class="btn btn-gold" id="btnPrint">🖨️ প্রিন্ট / PDF সেভ</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Editor Panel -->
+    <aside class="editor-panel" aria-label="রশিদের তথ্য পূরণ করুন">
+      <div class="editor-section">
+        <h3 class="section-heading">সেবার ধরন (দ্রুত টেমপ্লেট)</h3>
+        <div class="preset-pills">
+          <button type="button" class="pill-btn active" data-preset="computer">কম্পিউটার প্রশিক্ষণ</button>
+          <button type="button" class="pill-btn" data-preset="academic">একাডেমিক শিক্ষা</button>
+          <button type="button" class="pill-btn" data-preset="digital">ডিজিটাল সেবা</button>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h3 class="section-heading">রশিদের তথ্য</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="receiptNo">রশিদ নম্বর</label>
+            <input id="receiptNo" type="text" value="HC-2026-001">
+          </div>
+          <div class="field">
+            <label for="receiptDate">তারিখ</label>
+            <input id="receiptDate" type="date" value="2026-12-20">
+          </div>
+          <div class="field full">
+            <label for="payerName">শিক্ষার্থী / গ্রাহকের নাম</label>
+            <input id="payerName" type="text" value="মোঃ আরিফুল ইসলাম" placeholder="নাম লিখুন">
+          </div>
+          <div class="field">
+            <label for="payerPhone">মোবাইল নম্বর</label>
+            <input id="payerPhone" type="text" value="017XXXXXXXX" placeholder="01XXXXXXXXX">
+          </div>
+          <div class="field">
+            <label for="batchInfo">ব্যাচ / শ্রেণি / সময়</label>
+            <input id="batchInfo" type="text" value="ব্যাচ-০১ (সকাল)" placeholder="যেমন: সকাল / দুপুর / সন্ধ্যা">
+          </div>
+          <div class="field full">
+            <label for="courseName">কোর্স / সেবার নাম</label>
+            <input id="courseName" type="text" value="কম্পিউটার মৌলিক ও অফিস অ্যাপ্লিকেশন">
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h3 class="section-heading">
+          <span>ফি / সেবার বিবরণ</span>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnAddItem">+ সারি যোগ</button>
+        </h3>
+        <div class="item-row-header">
+          <span>বিবরণ</span>
+          <span>সংখ্যা</span>
+          <span>দর (৳)</span>
+          <span></span>
+        </div>
+        <div id="itemsContainer"></div>
+      </div>
+
+      <div class="editor-section">
+        <h3 class="section-heading">হিসাব ও পেমেন্ট পদ্ধতি</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="discountAmt">ছাড় / ডিসকাউন্ট (৳)</label>
+            <input id="discountAmt" type="number" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="paidAmt">পরিশোধিত টাকা (৳)</label>
+            <input id="paidAmt" type="number" min="0" step="1" value="2500">
+          </div>
+          <div class="field">
+            <label for="payMethod">পেমেন্ট মাধ্যম</label>
+            <select id="payMethod">
+              <option value="নগদ (Cash)">নগদ (Cash)</option>
+              <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+              <option value="নগদ (Nagad)">নগদ (Nagad)</option>
+              <option value="রকেট (Rocket)">রকেট (Rocket)</option>
+              <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txnId">ট্রানজেকশন / রেফ. নং</label>
+            <input id="txnId" type="text" placeholder="প্রযোজ্য হলে লিখুন">
+          </div>
+          <div class="field">
+            <label for="authorizedBy">আদায়কারীর নাম</label>
+            <input id="authorizedBy" type="text" value="কর্তৃপক্ষ" placeholder="স্বাক্ষরকারীর নাম">
+          </div>
+          <div class="field">
+            <label for="emailToggle">ই-মেইল প্রদর্শন</label>
+            <select id="emailToggle">
+              <option value="show">edutechadiba@gmail.com দেখাও</option>
+              <option value="hide">শুধু মোবাইল নম্বর দেখাও</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="noteText">মন্তব্য / শর্তাবলি (ঐচ্ছিক)</label>
+            <textarea id="noteText" placeholder="যেমন: পরবর্তী কিস্তির তারিখ বা বিশেষ নোট">ভর্তি ফি অফেরতযোগ্য। কোর্স শেষে সরকারি সার্টিফিকেট প্রদান করা হবে।</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h3 class="section-heading">প্রিন্ট লেআউট</h3>
+        <div class="toggle-group">
+          <button type="button" class="pill-btn active" id="modeTwo">২ কপি (A4 পাতায়)</button>
+          <button type="button" class="pill-btn" id="modeOne">১ কপি (একক রশিদ)</button>
+        </div>
+        <div class="quick-note">
+          <strong>টিপস:</strong> প্রিন্ট করার সময় ব্রাউজারের Print ডায়ালগে <em>Save as PDF</em> নির্বাচন করে ডিজিটাল কপি হিসেবে সংরক্ষণ করতে পারবেন। <em>Background graphics</em> চালু রাখলে নেভি ব্লু ও সোনালি রঙ সুন্দরভাবে প্রিন্ট হবে।
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Live Preview -->
+    <section class="preview-wrapper" aria-label="রশিদের প্রিভিউ">
+      <div class="preview-toolbar">
+        <span>লাইভ প্রিভিউ (A4 প্রিন্ট রেডি)</span>
+        <span id="summaryStatusLabel">মোট: ৳ ২,৫০০ • পরিশোধিত</span>
+      </div>
+      <div class="sheet" id="receiptSheet"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRESETS = {
+      computer: {
+        courseName: 'কম্পিউটার মৌলিক ও অফিস অ্যাপ্লিকেশন',
+        batchInfo: 'ব্যাচ-০১ (সকাল)',
+        items: [
+          { desc: 'ভর্তি ফি (এককালীন)', qty: 1, rate: 500 },
+          { desc: 'মাসিক প্রশিক্ষণ ফি (Word, Excel, PowerPoint, Typing)', qty: 1, rate: 2000 }
+        ],
+        discount: 0,
+        paid: 2500,
+        note: 'ভর্তি ফি অফেরতযোগ্য। কোর্স শেষে সরকারি সার্টিফিকেট প্রদান করা হবে।'
+      },
+      academic: {
+        courseName: 'একাডেমিক শিক্ষা (তৃতীয় - দাখিল শ্রেণি)',
+        batchInfo: 'ব্যাচ-০২ (দুপুর)',
+        items: [
+          { desc: 'মাসিক কোচিং ফি (সকল বিষয়)', qty: 1, rate: 1000 },
+          { desc: 'মডেল টেস্ট / শিট ও পরীক্ষার প্রস্তুতি ফি', qty: 1, rate: 200 }
+        ],
+        discount: 0,
+        paid: 1200,
+        note: 'নিয়মিত ক্লাস ও মূল্যায়ন। প্রতি ব্যাচে সর্বোচ্চ ১৫ জন শিক্ষার্থী।'
+      },
+      digital: {
+        courseName: 'ডিজিটাল সেবা (অনলাইন আবেদন ও ডকুমেন্ট)',
+        batchInfo: 'সরাসরি সেবা',
+        items: [
+          { desc: 'অনলাইন আবেদন ও ফরম পূরণ', qty: 1, rate: 100 },
+          { desc: 'জীবনবৃত্তান্ত (CV) তৈরি / বাংলা ও ইংরেজি টাইপিং', qty: 1, rate: 150 },
+          { desc: 'প্রিন্ট, স্ক্যান ও ফটোকপি', qty: 1, rate: 50 }
+        ],
+        discount: 0,
+        paid: 300,
+        note: 'সেবা গ্রহণের পর রশিদটি সংরক্ষণ করুন।'
+      }
+    };
+
+    let state = {
+      preset: 'computer',
+      copyMode: 'two',
+      items: PRESETS.computer.items.map(i => ({ ...i }))
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const bnDigitsMap = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+
+    function toBnDigits(val) {
+      return String(val).replace(/\d/g, d => bnDigitsMap[d]);
+    }
+
+    function formatMoney(num) {
+      const n = Math.max(0, Math.round((Number(num) || 0) * 100) / 100);
+      const formatted = n.toLocaleString('en-IN', {
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+      return '৳ ' + toBnDigits(formatted);
+    }
+
+    function formatDateBn(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return toBnDigits(`${parts[2]}/${parts[1]}/${parts[0]}`);
+    }
+
+    // Bengali number-to-words converter (Taka)
+    const bnUnder100 = [
+      'শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ',
+      'এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোল','সতেরো','আঠারো','উনিশ','বিশ',
+      'একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আটাশ','ঊনত্রিশ','ত্রিশ',
+      'একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ',
+      'একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ',
+      'একান্ন','বায়ান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট',
+      'একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর',
+      'একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি',
+      'একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই',
+      'একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'
+    ];
+
+    function numberToBengaliWords(amount) {
+      let n = Math.floor(Math.max(0, Number(amount) || 0));
+      if (n === 0) return 'শূন্য টাকা মাত্র';
+      const parts = [];
+      const crore = Math.floor(n / 10000000);
+      if (crore > 0) {
+        parts.push(convertSmallBn(crore) + ' কোটি');
+        n %= 10000000;
+      }
+      const lakh = Math.floor(n / 100000);
+      if (lakh > 0) {
+        parts.push(bnUnder100[lakh] + ' লক্ষ');
+        n %= 100000;
+      }
+      const thousand = Math.floor(n / 1000);
+      if (thousand > 0) {
+        parts.push(bnUnder100[thousand] + ' হাজার');
+        n %= 1000;
+      }
+      const hundred = Math.floor(n / 100);
+      if (hundred > 0) {
+        parts.push(bnUnder100[hundred] + ' শত');
+        n %= 100;
+      }
+      if (n > 0) {
+        parts.push(bnUnder100[n]);
+      }
+      return parts.join(' ') + ' টাকা মাত্র';
+    }
+
+    function convertSmallBn(n) {
+      if (n < 100) return bnUnder100[n];
+      return numberToBengaliWords(n).replace(' টাকা মাত্র', '');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderItemEditors() {
+      const container = $('itemsContainer');
+      container.innerHTML = state.items.map((item, idx) => `
+        <div class="item-row-editor" data-idx="${idx}">
+          <input type="text" class="item-desc" value="${escapeHtml(item.desc)}" placeholder="সেবা বা ফির নাম">
+          <input type="number" class="item-qty" min="1" step="1" value="${escapeHtml(item.qty)}">
+          <input type="number" class="item-rate" min="0" step="1" value="${escapeHtml(item.rate)}">
+          <button type="button" class="btn btn-sm btn-danger-soft item-del" title="সারি মুছুন" aria-label="সারি মুছুন">✕</button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.item-row-editor').forEach(row => {
+        const idx = Number(row.dataset.idx);
+        row.querySelector('.item-desc').addEventListener('input', e => {
+          state.items[idx].desc = e.target.value;
+          renderPreview();
+        });
+        row.querySelector('.item-qty').addEventListener('input', e => {
+          state.items[idx].qty = Math.max(0, Number(e.target.value) || 0);
+          renderPreview();
+        });
+        row.querySelector('.item-rate').addEventListener('input', e => {
+          state.items[idx].rate = Math.max(0, Number(e.target.value) || 0);
+          renderPreview();
+        });
+        row.querySelector('.item-del').addEventListener('click', () => {
+          if (state.items.length === 1) {
+            state.items[0] = { desc: '', qty: 1, rate: 0 };
+          } else {
+            state.items.splice(idx, 1);
+          }
+          renderItemEditors();
+          renderPreview();
+        });
+      });
+    }
+
+    function getCalculations() {
+      const subtotal = state.items.reduce((sum, item) => {
+        return sum + (Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.rate) || 0));
+      }, 0);
+      const discount = Math.max(0, Number($('discountAmt').value) || 0);
+      const grandTotal = Math.max(0, subtotal - discount);
+      const paid = Math.max(0, Number($('paidAmt').value) || 0);
+      const due = Math.max(0, grandTotal - paid);
+
+      let statusText = 'পরিশোধিত';
+      let statusClass = 'status-paid';
+      if (grandTotal > 0 && paid <= 0) {
+        statusText = 'বকেয়া';
+        statusClass = 'status-due';
+      } else if (due > 0) {
+        statusText = 'আংশিক পরিশোধ';
+        statusClass = 'status-partial';
+      }
+      return { subtotal, discount, grandTotal, paid, due, statusText, statusClass };
+    }
+
+    function buildReceiptHtml(copyLabel) {
+      const receiptNo = $('receiptNo').value.trim() || '—';
+      const dateStr = formatDateBn($('receiptDate').value);
+      const payerName = $('payerName').value.trim() || '—';
+      const payerPhone = $('payerPhone').value.trim() || '—';
+      const batchInfo = $('batchInfo').value.trim() || '—';
+      const courseName = $('courseName').value.trim() || '—';
+      const payMethod = $('payMethod').value;
+      const txnId = $('txnId').value.trim();
+      const authorizedBy = $('authorizedBy').value.trim() || 'কর্তৃপক্ষ';
+      const noteText = $('noteText').value.trim();
+      const showEmail = $('emailToggle').value === 'show';
+
+      const calc = getCalculations();
+
+      const rowsHtml = state.items.map((item, i) => {
+        const lineTotal = (Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.rate) || 0));
+        return `
+          <tr>
+            <td class="center">${toBnDigits(i + 1)}</td>
+            <td>${escapeHtml(item.desc || '—')}</td>
+            <td class="center">${toBnDigits(item.qty || 0)}</td>
+            <td class="num">${formatMoney(item.rate || 0)}</td>
+            <td class="num">${formatMoney(lineTotal)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <article class="receipt">
+          <div class="receipt-header">
+            <div class="brand-block">
+              <div class="brand-emblem" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <h2>হুদা কম্পিউটার ও কারিগরি প্রশিক্ষণ কেন্দ্র</h2>
+                <div class="sub-brand">আদিবা এডুটেক অ্যান্ড লার্নিং হোম</div>
+                <div class="address">লক্ষ্মীপুর ডেবাডাঙ্গী বাজার থেকে ১০০ মিটার পূর্বে, আইয়ুব স্যারের বাসা-সংলগ্ন, লক্ষ্মীপুর, রহিমানপুর, ঠাকুরগাঁও।</div>
+              </div>
+            </div>
+            <div class="contact-badge">
+              <div>যোগাযোগ:</div>
+              <div class="phone">01723157007</div>
+              <div class="phone">01721106049</div>
+              ${showEmail ? '<div class="email">edutechadiba@gmail.com</div>' : ''}
+            </div>
+          </div>
+
+          <div class="receipt-title-bar">
+            <span class="copy-tag">${escapeHtml(copyLabel)}</span>
+            <span class="receipt-title-center">টাকা জমার রশিদ / Payment Receipt</span>
+            <span class="status-pill ${calc.statusClass}">${calc.statusText}</span>
+          </div>
+
+          <div class="receipt-body">
+            <div class="meta-grid">
+              <div class="meta-row">
+                <span class="meta-label">রশিদ নং:</span>
+                <span class="meta-val">${escapeHtml(receiptNo)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">তারিখ:</span>
+                <span class="meta-val">${escapeHtml(dateStr)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">নাম:</span>
+                <span class="meta-val">${escapeHtml(payerName)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">মোবাইল:</span>
+                <span class="meta-val">${escapeHtml(payerPhone)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">কোর্স / সেবা:</span>
+                <span class="meta-val">${escapeHtml(courseName)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">ব্যাচ / শ্রেণি:</span>
+                <span class="meta-val">${escapeHtml(batchInfo)}</span>
+              </div>
+            </div>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th class="center" style="width: 36px;">ক্র.</th>
+                  <th>বিবরণ</th>
+                  <th class="center" style="width: 58px;">সংখ্যা</th>
+                  <th class="num" style="width: 92px;">দর</th>
+                  <th class="num" style="width: 102px;">মোট টাকা</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+
+            <div class="summary-grid">
+              <div>
+                <div class="words-box">
+                  <span class="label">কথায় (পরিশোধিত):</span> ${escapeHtml(numberToBengaliWords(calc.paid))}
+                </div>
+                <div class="payment-info">
+                  <div><strong>পেমেন্ট মাধ্যম:</strong> ${escapeHtml(payMethod)}${txnId ? ` • <strong>রেফ./TrxID:</strong> ${escapeHtml(txnId)}` : ''}</div>
+                  ${noteText ? `<div><strong>নোট:</strong> ${escapeHtml(noteText)}</div>` : ''}
+                </div>
+              </div>
+
+              <table class="totals-table">
+                <tr>
+                  <td>মোট বিল</td>
+                  <td>${formatMoney(calc.subtotal)}</td>
+                </tr>
+                ${calc.discount > 0 ? `
+                <tr>
+                  <td>ছাড় (ডিসকাউন্ট)</td>
+                  <td>- ${formatMoney(calc.discount)}</td>
+                </tr>
+                ` : ''}
+                <tr class="grand">
+                  <td>সর্বমোট প্রদেয়</td>
+                  <td>${formatMoney(calc.grandTotal)}</td>
+                </tr>
+                <tr>
+                  <td>পরিশোধিত</td>
+                  <td>${formatMoney(calc.paid)}</td>
+                </tr>
+                <tr class="due ${calc.due === 0 ? 'zero' : ''}">
+                  <td>বকেয়া</td>
+                  <td>${formatMoney(calc.due)}</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="sig-row">
+              <div class="sig-box">
+                <div class="sig-line">শিক্ষার্থী / গ্রাহকের স্বাক্ষর</div>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line">আদায়কারীর স্বাক্ষর</div>
+                <div class="sig-sub">${escapeHtml(authorizedBy)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-footer">
+            <span class="tagline">শিখুন • দক্ষ হোন • ডিজিটাল ভবিষ্যতের পথে এগিয়ে যান!</span>
+            <span class="thanks">ধন্যবাদ! কম্পিউটার জেনারেটেড রশিদ</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPreview() {
+      const sheet = $('receiptSheet');
+      const calc = getCalculations();
+      $('summaryStatusLabel').textContent = `মোট: ${formatMoney(calc.grandTotal)} • ${calc.statusText}`;
+
+      if (state.copyMode === 'two') {
+        sheet.innerHTML =
+          buildReceiptHtml('অফিস কপি') +
+          '<div class="cut-divider">✂ এখানে থেকে কাটুন</div>' +
+          buildReceiptHtml('শিক্ষার্থী / গ্রাহক কপি');
+      } else {
+        sheet.innerHTML = buildReceiptHtml('শিক্ষার্থী / গ্রাহক কপি');
+      }
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      state.preset = key;
+      $('courseName').value = p.courseName;
+      $('batchInfo').value = p.batchInfo;
+      $('discountAmt').value = p.discount;
+      $('paidAmt').value = p.paid;
+      $('noteText').value = p.note;
+      state.items = p.items.map(i => ({ ...i }));
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+
+      renderItemEditors();
+      renderPreview();
+    }
+
+    function incrementReceiptNo() {
+      const el = $('receiptNo');
+      const val = el.value.trim();
+      const match = val.match(/^(.*?)(\d+)$/);
+      if (match) {
+        const prefix = match[1];
+        const digits = match[2];
+        const nextNum = String(Number(digits) + 1).padStart(digits.length, '0');
+        el.value = prefix + nextNum;
+      } else {
+        el.value = val + '-002';
+      }
+      renderPreview();
+      showToast('নতুন রশিদ নম্বর: ' + el.value);
+    }
+
+    function resetForNew() {
+      incrementReceiptNo();
+      $('payerName').value = '';
+      $('payerPhone').value = '';
+      $('txnId').value = '';
+      $('discountAmt').value = 0;
+      $('paidAmt').value = 0;
+      state.items = [{ desc: '', qty: 1, rate: 0 }];
+      renderItemEditors();
+      renderPreview();
+      $('payerName').focus();
+      showToast('নতুন রশিদের জন্য ফর্ম প্রস্তুত হয়েছে');
+    }
+
+    // Bind events
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    $('btnAddItem').addEventListener('click', () => {
+      state.items.push({ desc: '', qty: 1, rate: 0 });
+      renderItemEditors();
+      renderPreview();
+    });
+
+    $('modeTwo').addEventListener('click', () => {
+      state.copyMode = 'two';
+      $('modeTwo').classList.add('active');
+      $('modeOne').classList.remove('active');
+      renderPreview();
+    });
+
+    $('modeOne').addEventListener('click', () => {
+      state.copyMode = 'one';
+      $('modeOne').classList.add('active');
+      $('modeTwo').classList.remove('active');
+      renderPreview();
+    });
+
+    $('btnNextNo').addEventListener('click', incrementReceiptNo);
+    $('btnReset').addEventListener('click', resetForNew);
+    $('btnPrint').addEventListener('click', () => {
+      window.print();
+    });
+
+    [
+      'receiptNo', 'receiptDate', 'payerName', 'payerPhone',
+      'batchInfo', 'courseName', 'discountAmt', 'paidAmt',
+      'payMethod', 'txnId', 'authorizedBy', 'emailToggle', 'noteText'
+    ].forEach(id => {
+      const el = $(id);
+      el.addEventListener('input', renderPreview);
+      el.addEventListener('change', renderPreview);
+    });
+
+    // Init
+    renderItemEditors();
+    renderPreview();
+  </script>
+</body>
+</html>
